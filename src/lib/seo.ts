@@ -29,30 +29,27 @@ const esc = (s: string): string =>
 
 const abs = (path: string): string => `${SITE}${path}`;
 
-export const pageTitle = `${artist.name} (${artist.legalName}) — ${artist.role}`;
+export const pageTitle = `${artist.name} (${artist.displayName}) — ${artist.role}`;
 
 /* ── JSON-LD ─────────────────────────────────────────────────────────── */
 
 export const buildStructuredData = (): unknown => {
-  const musicGroup = {
-    '@type': 'MusicGroup',
+  const musician = {
+    '@type': 'Person',
     '@id': `${SITE}/#artist`,
-    name: artist.name,
-    alternateName: artist.legalName,
+    name: artist.displayName,
+    alternateName: [artist.name, artist.shortName, artist.legalName],
+    jobTitle: ['Producer', 'DJ', 'Composer'],
     description: artist.tagline,
     url: SITE,
     image: abs(artist.portrait.src),
-    foundingLocation: {
-      '@type': 'Place',
-      name: artist.origin,
-    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Dhaka',
       addressCountry: 'BD',
     },
     ...(artist.bookingEmail ? { email: `mailto:${artist.bookingEmail}` } : {}),
-    sameAs: socials.filter((s) => s.platform !== 'email').map((s) => s.url),
+    sameAs: ['https://github.com/AhmedMasum2000000'],
   };
 
   const albums = releases.map((r) => ({
@@ -79,7 +76,7 @@ export const buildStructuredData = (): unknown => {
     publisher: { '@id': `${SITE}/#artist` },
   };
 
-  return { '@context': 'https://schema.org', '@graph': [musicGroup, website, ...albums] };
+  return { '@context': 'https://schema.org', '@graph': [musician, website, ...albums] };
 };
 
 /* ── <head> ──────────────────────────────────────────────────────────── */
@@ -93,8 +90,8 @@ export const buildHeadTags = (): string => {
     `<title>${title}</title>`,
     `<meta name="description" content="${desc}" />`,
     `<link rel="canonical" href="${SITE}/" />`,
-    `<meta name="author" content="${esc(artist.legalName)}" />`,
-    `<meta name="keywords" content="ACND, ${esc(artist.legalName)}, Observateur d’étoiles, Observateur d'etoiles ACND, ACND Observateur, Her ACND, ACND Her, Bangladeshi producer, Dhaka producer, DJ, composer, listen, Spotify, Apple Music, YouTube Music" />`,
+    `<meta name="author" content="${esc(artist.displayName)}" />`,
+    `<meta name="keywords" content="ACND, ${esc(artist.displayName)}, Observateur d’étoiles, Observateur d'etoiles ACND, ACND Observateur, Her ACND, ACND Her, Bangladeshi producer, Dhaka producer, DJ, composer, listen, Spotify, Apple Music, YouTube Music" />`,
 
     `<meta property="og:type" content="profile" />`,
     `<meta property="og:site_name" content="${esc(artist.name)}" />`,
@@ -154,7 +151,8 @@ export const buildFallback = (): string => {
 
   return `<div id="fallback">
       <h1>${esc(artist.name)}</h1>
-      <p><strong>${esc(artist.legalName)}</strong> — ${esc(artist.role)}, ${esc(artist.origin)}</p>
+      <p><a href="${esc(SITE)}/field-notes/">Down In Bossa production notes</a></p>
+      <p><strong>${esc(artist.displayName)}</strong> — ${esc(artist.role)}, ${esc(artist.origin)}</p>
       ${artist.bio.map((b) => `<p>${esc(b)}</p>`).join('\n      ')}
 
       <h2>Releases</h2>
@@ -268,6 +266,8 @@ export const buildSitemap = (): string =>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url><loc>${SITE}/field-notes/</loc></url>
+  <url><loc>${SITE}/down-in-bossa/</loc></url>
 </urlset>
 `;
 

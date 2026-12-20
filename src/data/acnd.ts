@@ -111,11 +111,13 @@ export interface Playlist {
 export const artist = {
   name: 'ACND',
   legalName: 'A H Al Masum',
+  displayName: 'Ahmed Al Masum',
+  shortName: 'Ahmed Masum',
   role: 'Producer · DJ · Composer',
   origin: 'Dhaka, Bangladesh',
   /** Used in the <title>, OG tags and JSON-LD description. Keep under ~155 chars. */
   tagline:
-    'Producer, DJ and composer from Dhaka, Bangladesh. New single “Observateur d’étoiles” out now, alongside debut single “Her...”.',
+    'Ahmed Al Masum records as ACND in Dhaka, Bangladesh. Hear Her..., Observateur d’étoiles and Down In Bossa with Ash Army.',
   /** Short punch line for the hero. Two or three words per line reads best. */
   heroLines: ['EUPHORIA', 'ENGINEERED', 'FROM NOISE'],
   /**
@@ -123,7 +125,7 @@ export const artist = {
    * Two to four paragraphs is the sweet spot — beyond that people scroll past.
    */
   bio: [
-    'ACND is the recording name of A H Al Masum, a producer, DJ and composer working out of Dhaka, Bangladesh.',
+    'Ahmed Al Masum, also known as Ahmed Masum, is a producer, DJ and composer from Dhaka, Bangladesh. He releases electronic music as ACND.',
     'Nothing here is going to tell you what the next record sounds like. That is the point. What holds the work together is not a category but a feeling — built to be felt in the chest before it is understood in the head.',
     'It starts the same way every time: a room, a late hour, and a sound that will not leave. Everything released so far is linked below.',
   ],
@@ -142,7 +144,7 @@ export const artist = {
   portrait: {
     src: '/portrait-1200.webp',
     lowSrc: '/portrait-480.webp',
-    alt: 'ACND — A H Al Masum — standing on a rain-slicked street in Dhaka at night, lit by neon billboards.',
+    alt: 'ACND — Ahmed Al Masum — standing on a rain-slicked street in Dhaka at night, lit by neon billboards.',
   },
 } as const;
 
