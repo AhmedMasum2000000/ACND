@@ -54,7 +54,7 @@ export const Artist = () => {
           <dl className="artist__facts">
             <div>
               <dt className="label">NAME</dt>
-              <dd>{artist.legalName}</dd>
+              <dd>{artist.displayName}</dd>
             </div>
             <div>
               <dt className="label">BASED</dt>
@@ -65,6 +65,7 @@ export const Artist = () => {
               <dd>{artist.role}</dd>
             </div>
           </dl>
+          <p><a style={{ color: 'inherit' }} href={asset('/field-notes/')}>Down In Bossa production notes ↗</a></p>
         </div>
 
         {/*
