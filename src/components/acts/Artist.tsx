@@ -65,6 +65,7 @@ export const Artist = () => {
               <dd>{artist.role}</dd>
             </div>
           </dl>
+          <p><a style={{ color: 'inherit' }} href={asset('/journal/')}>Read the ACND Journal ↗</a></p>
           <p><a style={{ color: 'inherit' }} href={asset('/field-notes/')}>Down In Bossa production notes ↗</a></p>
         </div>
 
@@ -108,3 +109,4 @@ export const Artist = () => {
     </section>
   );
 };
+

@@ -151,6 +151,7 @@ export const buildFallback = (): string => {
 
   return `<div id="fallback">
       <h1>${esc(artist.name)}</h1>
+      <p><a href="${esc(SITE)}/journal/">Read the ACND Journal</a></p>
       <p><a href="${esc(SITE)}/field-notes/">Down In Bossa production notes</a></p>
       <p><strong>${esc(artist.displayName)}</strong> — ${esc(artist.role)}, ${esc(artist.origin)}</p>
       ${artist.bio.map((b) => `<p>${esc(b)}</p>`).join('\n      ')}
@@ -257,7 +258,7 @@ export const build404 = (): string => {
 
 /* ── sitemap ─────────────────────────────────────────────────────────── */
 
-export const buildSitemap = (): string =>
+export const buildSitemap = (paths: string[] = []): string =>
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -268,6 +269,7 @@ export const buildSitemap = (): string =>
   </url>
   <url><loc>${SITE}/field-notes/</loc></url>
   <url><loc>${SITE}/down-in-bossa/</loc></url>
+${paths.map(path => `  <url><loc>${esc(SITE + '/' + path)}</loc></url>`).join('\n')}
 </urlset>
 `;
 
@@ -277,3 +279,4 @@ Allow: /
 
 Sitemap: ${SITE}/sitemap.xml
 `;
+

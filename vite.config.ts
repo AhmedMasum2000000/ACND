@@ -1,3 +1,4 @@
+import { journalPages } from './editorial/journal';
 import { cpSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
@@ -21,7 +22,11 @@ const seoPlugin = (): Plugin => ({
   },
   generateBundle() {
     this.emitFile({ type: 'asset', fileName: 'robots.txt', source: buildRobots() });
-    this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: buildSitemap() });
+    const journal = journalPages();
+    for (const [path, source] of journal) {
+      this.emitFile({ type: 'asset', fileName: path + 'index.html', source });
+    }
+    this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: buildSitemap([...journal.keys()]) });
     // GitHub Pages serves this for any unknown path under the site.
     this.emitFile({ type: 'asset', fileName: '404.html', source: build404() });
   },

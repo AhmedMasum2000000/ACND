@@ -1,0 +1,1146 @@
+[
+  {
+    "topic": "Data engineering",
+    "slug": "why-ticket-scans-overcount-attendance",
+    "title": "Why ticket scans overcount attendance",
+    "paragraphs": [
+      "A guest scans a ticket twice because the first green light goes unnoticed. The scanner records two successful reads. How many people walked in?",
+      "Keep both records in a scan log. For first admissions, count distinct ticket IDs with an accepted entry for that show. Count rejected attempts separately so the door lead can see where the line slows down.",
+      "Test the rule with a group pass. A pass admitting four people breaks a one-ticket, one-person assumption. Store the admitted quantity or issue a separate credential per guest."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Data engineering",
+    "slug": "how-to-replay-an-offline-scanner-upload-safely",
+    "title": "How to replay an offline scanner upload safely",
+    "paragraphs": [
+      "A handheld device reconnects after the encore and sends the same 80 records twice. A retry should cost bandwidth without changing the attendance total.",
+      "Generate an event ID on the device before it queues a scan. Persist that ID across retries. Enforce uniqueness in the destination and keep a separate record of each upload attempt.",
+      "Replay the file in a test database. Expect 80 scan rows and two upload receipts. Flag any repeated ID whose payload changed so a real correction does not disappear silently."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Data engineering",
+    "slug": "which-date-owns-an-event-after-midnight",
+    "title": "Which date owns an event after midnight?",
+    "paragraphs": [
+      "A Dhaka set starts at 11 pm on Friday and finishes at 1 am on Saturday. A calendar report can split one production across two days and make both nights look half empty.",
+      "Give the performance a show ID and a local show date. Store each scan as an instant in UTC, with Asia/Dhaka on the venue record. Group show attendance by show ID and operational staffing by local hour.",
+      "Include a second show in the same room on Saturday. A blanket rule that shifts all early scans to Friday can steal its load-in records."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Data engineering",
+    "slug": "a-ticket-refund-can-double-a-sales-total",
+    "title": "A ticket refund can double a sales total",
+    "paragraphs": [
+      "A ticket costs 1,000 taka. Two partial refunds of 100 taka each leave 800. Join the ticket to both refund rows and a careless sum reports 1,800.",
+      "Aggregate refunds by ticket and currency first. Left join that result to one row per sold ticket and substitute zero for missing refunds. Record chargebacks separately so a reversed payment does not become a second refund.",
+      "Compare the joined ticket count with the original count before calculating revenue. An unexpected increase tells you exactly where to start debugging."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Data engineering",
+    "slug": "what-late-arrivals-do-to-a-live-dashboard",
+    "title": "What late arrivals do to a live dashboard",
+    "paragraphs": [
+      "A flat line at the gate might mean nobody arrived. It might also mean the side entrance lost its connection. A chart alone cannot distinguish those stories.",
+      "Send a small heartbeat per device and show the time of last contact beside the admissions total. Use the scan time for the arrival curve and ingestion time to measure delay.",
+      "Disconnect one test device for ten minutes. When it reconnects, the historical curve should fill in at the original times. A spike at reconnection signals the wrong clock."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Data engineering",
+    "slug": "how-to-catch-a-broken-csv-before-doors-open",
+    "title": "How to catch a broken CSV before doors open",
+    "paragraphs": [
+      "A ticket export changes 00421 to 421. The spreadsheet looks fine until a scanner tries to find the original code.",
+      "Treat identifiers as text from the first read. Define the required headers, allowed statuses and ticket key before loading. Quarantine malformed rows with a source line number and a short reason. Keep the original export in restricted storage.",
+      "Run three fixtures through the import. Include a leading zero, a quoted comma and a blank identifier. Only the last record should fail those checks."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Data engineering",
+    "slug": "building-a-sponsor-report-without-exposing-guests",
+    "title": "Building a sponsor report without exposing guests",
+    "paragraphs": [
+      "A partner asks which time slot drove the most sign-ups. Sending a list of names would give them more information than the question requires.",
+      "Build a report grouped by placement and hour. Count valid opt-ins under a stated deduplication rule, remove direct identifiers and combine thin slices where someone could recognise an individual. Keep outreach permission separate from attendance.",
+      "Try the report with a single VIP arrival. If a time and location give away the guest, widen the interval or suppress that cell before sharing."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Data engineering",
+    "slug": "the-reconciliation-table-every-event-needs",
+    "title": "The reconciliation table every event needs",
+    "paragraphs": [
+      "Suppose a box office issues 600 paid tickets and 40 complimentary passes. Twenty paid tickets are fully refunded. The door reports 580 unique admissions.",
+      "Under a one-person pass rule with no transfers or walk-ins, 620 credentials remain eligible. That leaves 40 unused. Calling all 40 lost sales would wrongly include any unused complimentary passes.",
+      "Build columns for issued, voided, eligible, admitted and unused by ticket type. Investigate negative balances before reporting a turnout rate. Keep money and headcount in separate columns."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sales",
+    "slug": "how-to-price-an-activation-without-guessing-reach",
+    "title": "How to price an activation without guessing reach",
+    "paragraphs": [
+      "Start with the cost of delivering the promise. A booth with 60,000 taka in direct costs needs a price of 80,000 to leave a 25% gross margin before overhead.",
+      "Divide 60,000 by 0.75. Adding 25% to the cost produces 75,000 and leaves a margin of only 20%. A small wording error changes the negotiation by 5,000.",
+      "Show optional production upgrades on separate lines. If a buyer trims the budget, remove a deliverable and rerun the margin before sending the revision."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sales",
+    "slug": "the-first-question-for-a-potential-sponsor",
+    "title": "The first question for a potential sponsor",
+    "paragraphs": [
+      "Ask what their team wants to do on the Monday after the show. A sales manager might want booked demos. A brand manager might want clips cleared for a campaign.",
+      "Those answers lead to different floor plans. Demos need a quiet conversation area and a calendar. Clips need light, release permissions and an editor with a delivery deadline.",
+      "Write the answer as a sentence the buyer can correct. “Your reps need ten scheduled conversations with retailers by Friday.” Confirm how a qualified retailer will be recognised."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sales",
+    "slug": "how-much-sponsor-inventory-can-one-stage-carry",
+    "title": "How much sponsor inventory can one stage carry?",
+    "paragraphs": [
+      "A three-hour show has six planned changeovers. Two are reserved for technical resets and one for a safety announcement. That leaves three plausible sponsor moments.",
+      "Before selling all three, read the proposed copy aloud over a rehearsal transition. A host who needs 35 seconds cannot reliably deliver inside a 20-second cue.",
+      "List each available moment with duration, owner and production dependencies. Lock it when a contract is signed. An unsold slot can remain quiet if the show needs breathing room."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sales",
+    "slug": "when-a-sponsor-asks-for-exclusivity",
+    "title": "When a sponsor asks for exclusivity",
+    "paragraphs": [
+      "“Exclusive beverage partner” sounds clear until the venue reveals a coffee concession and a separate water supplier. A vague promise can consume the rest of the inventory.",
+      "Draw a boundary around the category, sales channel, location and time period. A chilled juice sampling right inside a courtyard is narrower than a beverage ban across an entire festival.",
+      "Ask the venue and existing partners to review the proposed wording. Price any displaced inventory before agreeing, and put the approved exceptions in the contract."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sales",
+    "slug": "a-useful-follow-up-after-a-venue-walkthrough",
+    "title": "A useful follow-up after a venue walkthrough",
+    "paragraphs": [
+      "A buyer who just stood in the room needs a decision they can make from their desk. Send one annotated photo with two positions marked and a short trade-off for each.",
+      "Position A catches the entry queue but has no power outlet. Position B has power and less foot traffic. Attach the cost of a safe cable route if the venue permits one.",
+      "Close with a specific question about which position to reserve and the real hold expiry. Skip artificial urgency that the venue has never agreed to."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sales",
+    "slug": "why-weighted-sales-pipelines-miss-the-cash-deadline",
+    "title": "Why weighted sales pipelines miss the cash deadline",
+    "paragraphs": [
+      "A 200,000 taka proposal with a 50% estimated chance of closing contributes 100,000 to a weighted forecast. It contributes zero to the bank balance today.",
+      "Put expected signature, invoice, deposit and settlement dates on separate lines. Compare confirmed cash receipts with the dates when production deposits become non-refundable.",
+      "Run a version where the largest prospect signs two weeks late. If the stage deposit fails in that scenario, secure a later supplier deadline or reduce the committed scope."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sales",
+    "slug": "design-a-demo-booking-people-will-keep",
+    "title": "Design a demo booking people will keep",
+    "paragraphs": [
+      "A promising conversation at a loud booth can disappear by morning. Give the visitor a choice of two real appointment times while the problem is still fresh.",
+      "With permission, add one sentence to the calendar invitation describing the question the demo will answer. A retailer comparing two displays needs a different demonstration from a distributor asking about stock levels.",
+      "Track held meetings as well as bookings. When bookings rise and attendance drops, inspect time zones, invitation delivery and the gap before the appointment."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sales",
+    "slug": "turning-the-sponsor-recap-into-a-renewal",
+    "title": "Turning the sponsor recap into a renewal",
+    "paragraphs": [
+      "Open the recap with the buyer’s original decision. If they wanted product trials, show completed trials, the counting method and any hours when stock ran out.",
+      "Imagine a booth completing 120 trials before lunch and 30 after. Doubling the afternoon crew makes little sense if the last sample left the fridge at 2 pm.",
+      "Bring a revised replenishment schedule and the incremental cost to the meeting. A renewal discussion becomes easier when both sides can see which constraint the next investment would remove."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Marketing",
+    "slug": "how-to-label-links-for-a-music-release",
+    "title": "How to label links for a music release",
+    "paragraphs": [
+      "Three people share the same smart link. By Monday the team can see visits but cannot tell whether the artist bio, label newsletter or venue poster sent them.",
+      "Use a stable campaign value such as down_in_bossa. Set the source to the actual publisher, the medium to email, social or print, and the content field to the placement. Keep personal information out of the URL.",
+      "Follow each link through the final redirect on a phone. Check that the destination analytics retain the labels before printing a poster."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Marketing",
+    "slug": "what-a-smart-link-click-actually-measures",
+    "title": "What a smart-link click actually measures",
+    "paragraphs": [
+      "A fan taps a Spotify button. The app opens, an update prompt appears and the fan closes it. The landing page still saw a successful outbound click.",
+      "Report visits, outbound clicks and platform streams in distinct rows. A click rate measures the handoff. Streaming reports have their own counting rules and may include listeners who arrived elsewhere.",
+      "If clicks rise while streams stay flat, test app switching on several phones and compare the reporting windows before rewriting the creative."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Marketing",
+    "slug": "a-fair-test-for-two-reel-openings",
+    "title": "A fair test for two reel openings",
+    "paragraphs": [
+      "One version opens on a face. Another starts on a spinning wheel. To learn which image makes people stay, hold the track excerpt, duration, caption and audience allocation steady.",
+      "Choose one outcome in advance, such as the fraction of starts still watching at three seconds. Use a randomized split where available. Two ordinary posts on different nights give weaker evidence.",
+      "Read the completion rate alongside the opening result. A startling first frame can attract attention from people who leave before the song arrives."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Marketing",
+    "slug": "when-the-smaller-audience-sells-more-tickets",
+    "title": "When the smaller audience sells more tickets",
+    "paragraphs": [
+      "A broad campaign attracts 2,000 visits and 20 paid orders. A local partner sends 300 visits and 12 orders. Their conversion rates are 1% and 4%.",
+      "The partner wins on rate. The broad campaign still delivers eight more orders. Before shifting budget, compare spend per order and ask how many additional local visitors the partner could plausibly reach.",
+      "Run a small incremental placement and measure the extra orders. Scaling an average conversion rate assumes the next audience behaves like the first."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Marketing",
+    "slug": "how-to-rescue-a-poster-qr-code",
+    "title": "How to rescue a poster QR code",
+    "paragraphs": [
+      "A code that works on a laptop screen can fail under reflections from a laminated poster. Print one copy at final size and take it to the intended wall.",
+      "Scan from the natural walking path on a basic phone. Try the dimmest expected lighting, preserve a clear border and place a readable short address underneath. Use a destination your team can maintain.",
+      "Repeat the test with mobile data and no existing login. A perfect scan is wasted if the visitor lands behind an unexpected sign-in screen."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Marketing",
+    "slug": "the-difference-between-repeat-plays-and-reach",
+    "title": "The difference between repeat plays and reach",
+    "paragraphs": [
+      "Ten listeners play a track once each. One listener plays it ten more times. In this simplified example the total doubles while the audience grows by zero.",
+      "Show plays per listener beside unique listeners for the same service and time window. Avoid adding unique audiences across platforms because one person can appear on several.",
+      "A rise in repeat listening can justify a deeper studio feature. A reach goal needs a different experiment, such as a guest selection for a community that rarely encounters the artist."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Marketing",
+    "slug": "how-to-write-a-release-email-for-one-action",
+    "title": "How to write a release email for one action",
+    "paragraphs": [
+      "An email with six equally bright buttons asks a reader to plan the campaign. Choose the action that matters this week and let the rest become supporting text.",
+      "For a release, try the subject “Hear the pause in Down In Bossa at 0:45.” Open with the listening cue and link directly to the record. Put credits below the main link.",
+      "Send a test to a small screen with images hidden. The artist, track and action should survive even when the artwork disappears."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Marketing",
+    "slug": "how-long-should-a-ticket-campaign-run",
+    "title": "How long should a ticket campaign run?",
+    "paragraphs": [
+      "Work backward from the decision the audience must make. A neighbourhood listening session might require an evening free. A destination show may require transport, accommodation and leave.",
+      "Plot cumulative paid orders against days remaining for comparable events. Mark price changes, holidays and lineup announcements so a sudden jump has context. Compare the same distance from show day.",
+      "If the current curve lags, check checkout failures and available inventory before buying reach. More traffic cannot fix a payment method that stopped working yesterday."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Event planning",
+    "slug": "how-many-check-in-lanes-do-you-need",
+    "title": "How many check-in lanes do you need?",
+    "paragraphs": [
+      "Suppose 360 people arrive in 30 minutes. That is 12 arrivals per minute. A lane taking 15 seconds per guest can process four per minute under ideal conditions.",
+      "Three lanes merely match the average. A bus unloading 40 guests will expose the missing buffer. Test a fourth lane and move ID disputes to a separate staffed desk.",
+      "Time a rehearsal with real devices and realistic bags. Have venue operations approve queue space and accessible routes before committing to a layout."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Event planning",
+    "slug": "writing-a-run-sheet-a-stage-manager-can-call",
+    "title": "Writing a run sheet a stage manager can call",
+    "paragraphs": [
+      "“Artist on at eight” leaves several people guessing. Who lowers the house track, confirms the microphone and tells the artist to walk?",
+      "Give each cue a number, trigger, caller, operator and confirmation. For example, cue 14 begins on the host’s last word. Audio fades playback and reports clear. The stage manager then releases the artist.",
+      "Read the sheet aloud with operators facing away from the stage. Any instruction that requires seeing a gesture needs a verbal fallback."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Event planning",
+    "slug": "the-ten-minutes-missing-from-a-changeover",
+    "title": "The ten minutes missing from a changeover",
+    "paragraphs": [
+      "A DJ needs five minutes to connect equipment and the previous act needs five to strike. Booking a ten-minute change assumes nobody shares a doorway, cable path or power connection.",
+      "Map the moves in order. Preassemble whatever the venue permits offstage and reserve a separate step for the engineer to check signal before opening the channel.",
+      "Time the entire handover from last note to first clean playback. Use that observed interval in the running order and retain contingency for faults."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Event planning",
+    "slug": "what-to-pack-for-a-playback-failure",
+    "title": "What to pack for a playback failure",
+    "paragraphs": [
+      "A duplicate laptop helps little when both machines need a venue connection to fetch the show file. Prepare a local, rights-cleared fallback and an independent playback route agreed with audio.",
+      "Label the fallback by cue number, version and duration. Check its outputs, adapters and level through the actual desk while the room is empty.",
+      "Have the operator switch during rehearsal while the caller keeps time. Write down who authorizes the change and what the audience hears during the gap."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Event planning",
+    "slug": "rain-planning-for-an-outdoor-brand-event",
+    "title": "Rain planning for an outdoor brand event",
+    "paragraphs": [
+      "“Move inside if it rains” leaves the hardest question open. Who calls the move early enough for everyone to follow it safely?",
+      "Ask the venue and qualified safety leads to set weather triggers, monitoring duties, shelter capacity and stop conditions. Build the decision deadline from the slowest safe relocation step. Include guests with mobility needs.",
+      "Rehearse a cancellation as well as a relocation. If the indoor room holds fewer people, the communications lead needs a workable message before tickets go on sale."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Event planning",
+    "slug": "how-to-brief-volunteers-in-five-minutes",
+    "title": "How to brief volunteers in five minutes",
+    "paragraphs": [
+      "A long handbook will not help someone answering a line of guests. Start each shift with a map, one responsibility and the name of the person who can resolve exceptions.",
+      "Walk the route to the accessible entrance, welfare point and supervisor. Practice a lost-ticket question and an urgent welfare concern. Volunteers should know which cases need immediate escalation.",
+      "End with a teach-back. Ask each person to point out where they would send a guest and how they would request help without broadcasting personal details."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Event planning",
+    "slug": "venue-access-starts-before-the-entrance",
+    "title": "Venue access starts before the entrance",
+    "paragraphs": [
+      "A step-free auditorium can still be difficult to reach from the drop-off point. Walk the entire guest journey with the venue and an accessibility reviewer.",
+      "Document surfaces, lifts, seating, toilets and the return route after dark. Ask whether the entrance changes once the queue barriers go up. Publish confirmed details and a contact for accommodation requests.",
+      "Give the instructions to someone unfamiliar with the venue. Wherever they need to call for directions, add a landmark or replace an ambiguous instruction."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Event planning",
+    "slug": "closing-the-room-without-losing-rented-gear",
+    "title": "Closing the room without losing rented gear",
+    "paragraphs": [
+      "The quickest way to lose an adapter is to let three crews pack identical black cases at once. Assign a return station and a named receiver before load-in.",
+      "Record each rental kit with an inventory photo and supplier label. During strike, mark returned, damaged or missing against the same list. Keep unresolved items in a designated holding area.",
+      "Compare the signed return sheet with the original delivery note while the supplier is still present. A photo of a closed case says little about what is inside."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Brand activation",
+    "slug": "a-ten-second-invitation-for-a-noisy-booth",
+    "title": "A ten-second invitation for a noisy booth",
+    "paragraphs": [
+      "If the host has to explain four rules over the music, a passerby will probably keep walking. Make the first action visible from the aisle.",
+      "For a sound booth, light two pads and display “Pick the beat.” One plays a dry loop and the other adds percussion. The visitor can understand the choice before deciding whether to enter.",
+      "Watch five trial visitors without coaching. If they reach for the volume knob first, change the hierarchy of the controls and test again."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Brand activation",
+    "slug": "how-a-photo-booth-loses-half-its-capacity",
+    "title": "How a photo booth loses half its capacity",
+    "paragraphs": [
+      "A portrait takes 20 seconds. Choosing a frame, entering an address and waiting for delivery can take another 40. One station now handles about 60 people an hour.",
+      "Move optional delivery to a separate step using a private, expiring retrieval link. Protect each session against access by the next visitor and provide a way to decline storage.",
+      "Measure total time in the experience as well as camera throughput. A faster camera queue can conceal a growing backlog at the collection desk."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Brand activation",
+    "slug": "when-a-giveaway-measures-the-wrong-audience",
+    "title": "When a giveaway measures the wrong audience",
+    "paragraphs": [
+      "A free cap can create a long line of people who love caps. That queue reveals little about interest in a paid music workshop.",
+      "Give visitors a small sample of the workshop first. Let them rebuild a drum pattern and offer a clearly priced session afterward. Keep any promotional signup optional and separate from the gift.",
+      "Count people who finish the exercise, inspect the schedule and reserve a seat. The largest drop between steps gives the team a concrete question to investigate."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Brand activation",
+    "slug": "how-to-count-samples-during-a-busy-shift",
+    "title": "How to count samples during a busy shift",
+    "paragraphs": [
+      "Start with 500 sealed units. At close, 110 remain and 15 were damaged. That leaves 375 units to reconcile with recorded handouts.",
+      "If staff counted 350 handouts, investigate the remaining 25 before calling them trials. Check staff training stock, transfers between booths and returns. One person may also have received several units.",
+      "Use a separate tally for observed product trials when tasting matters. Inventory measures the movement of units, while trial counts describe a different action."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Brand activation",
+    "slug": "build-a-music-activation-that-works-without-hearing",
+    "title": "Build a music activation that works without hearing",
+    "paragraphs": [
+      "A visitor can feel excluded when the entire instruction is “listen for the drop.” Give the same musical event a visible form and offer an alternative way to participate.",
+      "Try a progress strip that reaches a marked beat, with a tap pad that changes the pattern. Support seated reach, high contrast and a quiet mode. Avoid rapid flashes.",
+      "Invite Deaf and hard-of-hearing participants to evaluate the prototype. Check whether the objective and feedback remain understandable with every speaker muted."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Brand activation",
+    "slug": "how-to-handle-filming-at-a-public-activation",
+    "title": "How to handle filming at a public activation",
+    "paragraphs": [
+      "A camera pointed across an open booth can collect images of people who never joined the activity. Redraw the shooting area before writing a longer consent form.",
+      "Face the camera toward a controlled backdrop. Mark the filming boundary, provide a route around it and explain intended uses before recording. Follow local requirements for consent and special protections for children.",
+      "Link each approved clip to its permission record. Give the editor a cleared selection so a striking but unauthorized crowd shot never enters the export."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Brand activation",
+    "slug": "the-best-location-for-a-trial-station",
+    "title": "The best location for a trial station",
+    "paragraphs": [
+      "A booth beside the entrance may get more passersby and fewer completions. Guests are checking tickets, finding friends and trying to get out of the way.",
+      "Compare two approved placements during similar periods. Record passing traffic, starts, completions and queue spillover. Keep staffing and the invitation consistent. Rotate the order if the schedule allows.",
+      "A quieter location that yields more completed trials per staff hour may be worth keeping. Check access and circulation with the venue before shifting equipment."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Brand activation",
+    "slug": "what-to-do-when-a-booth-runs-out-of-stock",
+    "title": "What to do when a booth runs out of stock",
+    "paragraphs": [
+      "A sold-out sampling station can keep collecting disappointed visitors for hours if nobody updates the signs. Prepare a second operating mode before launch.",
+      "Set a stock threshold based on replenishment time. At 30 units per hour with a two-hour delivery window, 60 remaining units already leave no margin. Add a buffer for peaks.",
+      "If supply fails, remove the sampling promise and offer a genuine demonstration or close the activity. Record the downtime so the final report explains the missing trials."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Strategic planning",
+    "slug": "how-to-write-a-strategy-on-one-page",
+    "title": "How to write a strategy on one page",
+    "paragraphs": [
+      "Start with a choice the team could reasonably reject. “Reach music lovers” gives no guidance when a venue package competes with a production budget.",
+      "Try this alternative. Focus on first-time local club visitors who hesitate because they cannot picture the evening. Spend the first production day on a door-to-dancefloor walkthrough and defer the artist montage.",
+      "Add the observation that would overturn the plan. If visitors understand the venue but abandon at payment, shift the next sprint to checkout."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Strategic planning",
+    "slug": "a-break-even-calculation-for-a-small-show",
+    "title": "A break-even calculation for a small show",
+    "paragraphs": [
+      "Suppose fixed costs are 180,000 taka. A ticket brings in 800 after fees and each guest adds 200 in variable costs. Each paid admission contributes 600 toward fixed costs.",
+      "Divide 180,000 by 600 for 300 paid admissions. A 320-person room with 30 reserved places cannot hit that target on tickets alone under those assumptions.",
+      "Check lawful sellable capacity, taxes, refunds and contracted sponsor income before signing. A full room can still leave a deficit when complimentary places go unmodelled."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Strategic planning",
+    "slug": "how-to-compare-two-venues-with-different-strengths",
+    "title": "How to compare two venues with different strengths",
+    "paragraphs": [
+      "One venue looks spectacular in photos. Another has better access and a reliable technical team. A weighted score can help once essential requirements have been checked.",
+      "Reject any option that fails mandatory safety, accessibility or production requirements. Score the remaining rooms on agreed criteria using evidence from walkthroughs and quotes. Set weights before seeing totals.",
+      "Double the weight of transport and recompute. If the winner changes, the real decision is how strongly the audience depends on that route."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Strategic planning",
+    "slug": "a-practical-pre-mortem-for-a-launch",
+    "title": "A practical pre-mortem for a launch",
+    "paragraphs": [
+      "Imagine the release has been live for a week and the team is disappointed. Give everyone three quiet minutes to write one plausible cause before anyone speaks.",
+      "Group answers by what the team could observe early. A broken smart link deserves a preflight test. Weak press interest needs a different lead time and a fallback channel.",
+      "Assign an owner and a check date to each serious risk. Keep the list short enough to revisit at every production meeting."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Strategic planning",
+    "slug": "when-to-stop-a-campaign-experiment",
+    "title": "When to stop a campaign experiment",
+    "paragraphs": [
+      "A test can keep spending because nobody agreed what failure would look like. Write a decision rule before the first impression is bought.",
+      "For a small event, cap the experiment at an affordable loss and define the maximum acquisition cost the ticket margin can bear. Allow time for delayed purchases and decide when to review the evidence.",
+      "If the cap arrives with too few orders to draw a conclusion, call the result inconclusive. Stopping for budget reasons does not prove an audience has no interest."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Strategic planning",
+    "slug": "how-to-tell-an-audience-insight-from-a-guess",
+    "title": "How to tell an audience insight from a guess",
+    "paragraphs": [
+      "“People want shorter sets” might begin with a promoter noticing early departures. The last train, room temperature or a delayed headline act could explain the same observation.",
+      "Compare departure times with the timetable and ask a voluntary sample of guests what shaped their decision. Include people who stayed. Keep the question open enough for a surprising answer.",
+      "Use the next show to test one reversible change. Publishing a reliable finishing time may solve the problem at a lower cost than cutting an artist’s set."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Strategic planning",
+    "slug": "choosing-between-a-launch-party-and-a-live-session",
+    "title": "Choosing between a launch party and a live session",
+    "paragraphs": [
+      "A party can create a shared local memory. A recorded session gives distant listeners something they can replay. Start with the audience whose behaviour needs to change.",
+      "Estimate cost per usable outcome for each option. Include capture permissions, editing, artist time and distribution for the session. Include staffing, venue and guest access for the party.",
+      "If both look viable, identify the scarce resource. One afternoon with all collaborators present may be harder to replace than a room booking."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Strategic planning",
+    "slug": "how-to-keep-a-campaign-decision-log",
+    "title": "How to keep a campaign decision log",
+    "paragraphs": [
+      "Three weeks after approving a poster, someone asks why the sponsor logo moved. A folder of final files rarely preserves the reason.",
+      "Record the date, choice, evidence, owner and trigger for review. For example, a new crop moved a partner mark into the interface overlay, so the team approved a higher position across vertical exports.",
+      "Attach the rejected version beside the approved one. When the platform changes its layout, the next designer can revisit the constraint without reopening the whole visual direction."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Web development",
+    "slug": "what-the-acnd-homepage-says-before-javascript-runs",
+    "title": "What the ACND homepage says before JavaScript runs",
+    "paragraphs": [
+      "An artist site can begin as an empty container in source code and still ship a readable biography. The ACND project uses a Vite build step to insert metadata and fallback content into the delivered HTML.",
+      "Compare the repository’s index template with the page source on GitHub Pages. Search for a track title inside each. The difference tells you what the build contributed.",
+      "Disable scripts and try to reach a recording. An artist page should still answer who made the music and where to hear it when the animation fails."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/vite.config.ts"
+  },
+  {
+    "topic": "Web development",
+    "slug": "why-a-deployed-artist-portrait-returns-404",
+    "title": "Why a deployed artist portrait returns 404",
+    "paragraphs": [
+      "A path beginning with a slash starts at the host root. A site published under /ACND/ can accidentally ask for a portrait one directory above its own files.",
+      "The ACND asset helper joins Vite’s base URL to a path after removing the leading slash. With a base of /ACND/, the result for portrait-480.webp stays under the project.",
+      "Test a production build at its actual subdirectory. A local server running at the root can make every broken assumption look correct."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/src/lib/asset.ts"
+  },
+  {
+    "topic": "Web development",
+    "slug": "how-to-audit-an-artist-page-s-identity-links",
+    "title": "How to audit an artist page’s identity links",
+    "paragraphs": [
+      "A link to one song answers “what did this person record?” A profile link answers “who is this person?” Search metadata works better when those relationships stay distinct.",
+      "Inspect the JSON-LD graph. Place the recording URL on the relevant song and point byArtist to a stable artist identifier. Reserve the artist’s sameAs list for confirmed identity pages.",
+      "Open every proposed identity link in a signed-out window. A playlist, unrelated namesake or label compilation needs a different relationship even when the music appears there."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/src/lib/seo.ts"
+  },
+  {
+    "topic": "Web development",
+    "slug": "making-a-sound-button-honest",
+    "title": "Making a sound button honest",
+    "paragraphs": [
+      "A button that changes to “Sound on” before the browser resumes audio can mislead visitors. Mobile restrictions, a suspended context or a failed initialization may leave the page silent.",
+      "Start audio from the visitor’s gesture. Await resume, check the resulting state and update the visible label and accessible pressed state together. Offer a retry after failure.",
+      "Test a fresh tab, a backgrounded phone and a rapid double tap. A single context with controlled gain is easier to reason about than several overlapping sound beds."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/src/engine/audio.ts"
+  },
+  {
+    "topic": "Web development",
+    "slug": "how-to-budget-pixels-for-an-ascii-portrait",
+    "title": "How to budget pixels for an ASCII portrait",
+    "paragraphs": [
+      "A grid of 160 columns by 90 rows contains 14,400 cells. Recomputing every cell at 60 frames per second means 864,000 cell updates each second before other page work.",
+      "Profile one real phone. Compare a smaller grid, cached glyphs and a lower refresh rate separately. Watch the shape of the eyes and mouth as resolution drops.",
+      "Keep the cheapest setting that preserves the expression and responsive scrolling. A higher frame counter means little if visitors cannot recognize the face."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Web development",
+    "slug": "when-a-scroll-story-needs-a-quiet-version",
+    "title": "When a scroll story needs a quiet version",
+    "paragraphs": [
+      "A page that reveals the biography only through a long scroll can leave motion-sensitive readers with a difficult choice. Make the biography available in its final readable state.",
+      "Use the reduced-motion preference to bypass pinned transitions, typing and continuous camera movement. Keep headings, release order and links intact. Check the canvas loop as well as CSS animations.",
+      "Navigate with a keyboard from the first link to the last. If focus lands inside an invisible act, the visual timeline and document order still disagree."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Web development",
+    "slug": "how-to-choose-a-canonical-url-for-a-music-site",
+    "title": "How to choose a canonical URL for a music site",
+    "paragraphs": [
+      "A custom domain and a project URL may serve the same release. Decide which address should accumulate references before sharing the next press kit.",
+      "Inspect the deployed canonical tag, sitemap, social preview URL and internal links. Use one preferred HTTPS address consistently. When migrating a domain you control, redirect old paths to their closest equivalents.",
+      "Check the actual response after deployment. The ACND build can override the source URL through SITE_URL, so reading the configuration file alone can give the wrong answer."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/src/lib/seo.ts"
+  },
+  {
+    "topic": "Web development",
+    "slug": "a-release-page-that-survives-a-missing-cover",
+    "title": "A release page that survives a missing cover",
+    "paragraphs": [
+      "Artwork sometimes arrives after the listening links. Reserve the image area with an explicit aspect ratio and render the title and artist as ordinary text outside it.",
+      "For a temporary cover, derive a repeatable pattern from the release identifier. A stable pattern keeps the same identity across page loads. Mark purely decorative imagery so screen readers skip redundant details.",
+      "Block the image request and reload on a narrow phone. The play control should stay in place and the title should remain legible without any artwork."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "App development",
+    "slug": "how-to-make-a-saved-lineup-work-offline",
+    "title": "How to make a saved lineup work offline",
+    "paragraphs": [
+      "A fan saves three sets at home and opens the app in a crowded venue with no usable connection. A loading spinner is a poor substitute for the schedule they already saw.",
+      "Persist a versioned copy of the lineup with stable set IDs and a last-updated time. Store favourites separately so a refresh cannot erase them. Display a clear offline indicator.",
+      "Test in airplane mode after a full restart. When access returns, explain any changed stage or start time beside the saved set."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "App development",
+    "slug": "when-two-devices-edit-the-same-running-order",
+    "title": "When two devices edit the same running order",
+    "paragraphs": [
+      "A stage manager moves a set by ten minutes while a producer changes its room. An app that saves the entire old record can quietly undo one edit.",
+      "Send the expected revision with each update. If it is stale, fetch the latest version and show both changes. Merge independent fields only when the resulting schedule still satisfies room and artist constraints.",
+      "Test two edits to the same start time. Someone with scheduling authority should decide which value survives, and both proposals should remain traceable."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "App development",
+    "slug": "why-a-ticket-app-needs-a-pending-state",
+    "title": "Why a ticket app needs a pending state",
+    "paragraphs": [
+      "A card is charged just as the phone loses its signal. Showing a fresh purchase button immediately can turn a temporary uncertainty into a second order.",
+      "Create a stable order reference before payment. Reuse it on retries and ask the backend for the authoritative payment state. Verify provider notifications before issuing a credential.",
+      "Simulate closing the app after bank approval. On reopening, the buyer should find the same pending order, a way to check progress and a clear support route."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "App development",
+    "slug": "design-a-notification-fans-can-act-on",
+    "title": "Design a notification fans can act on",
+    "paragraphs": [
+      "“Schedule updated” forces every attendee to investigate. “Your saved set moves to Room B at 9:20 pm” tells the affected person what changed.",
+      "Target people who opted in and saved that performance. Include the date if the show crosses midnight. Open the relevant schedule entry on tap and show its latest confirmed state.",
+      "Send two changes in quick succession during testing. An old notification should lead to the current information, even when the phone delivers it out of order."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "App development",
+    "slug": "an-accessible-map-for-a-temporary-venue",
+    "title": "An accessible map for a temporary venue",
+    "paragraphs": [
+      "A floor plan made entirely of small coloured dots is hard to use in sunlight and nearly useless to a screen reader. Add a searchable list of places with written directions.",
+      "Describe routes from a stable landmark and identify stairs, lifts and accessible alternatives confirmed by venue staff. Give each destination a short code that matches physical signage.",
+      "Ask a tester to find the welfare desk without opening the map. If the list sends them through a locked door, revise the route before polishing the pins."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "App development",
+    "slug": "saving-battery-in-an-event-guide",
+    "title": "Saving battery in an event guide",
+    "paragraphs": [
+      "An app that updates a countdown every second can keep redrawing a long schedule while the user reads one artist bio. Profile the screen before adding a larger cache.",
+      "Calculate time remaining from a stored timestamp. Refresh at the precision the interface shows and stop timers when the screen is hidden. Recompute on return to avoid drift.",
+      "Compare two identical ten-minute sessions on the same device. Track CPU activity, redraws and battery use. Display brightness and network conditions can overwhelm a small optimization."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "App development",
+    "slug": "what-happens-when-a-guest-deletes-an-account",
+    "title": "What happens when a guest deletes an account?",
+    "paragraphs": [
+      "A guest might want to remove a profile while retaining access to a paid ticket. Treating every record as one object makes that request difficult.",
+      "Map preferences, identity, purchase records and credentials separately. Explain what deletion removes, which records must be retained under applicable rules and how a valid purchase can still be retrieved.",
+      "Test the flow with an upcoming ticket, a completed refund and a newsletter subscription. Check downstream systems as well as the app’s visible profile screen."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "App development",
+    "slug": "the-smallest-useful-beta-for-a-show-app",
+    "title": "The smallest useful beta for a show app",
+    "paragraphs": [
+      "A feature list can hide a broken journey. Give a small group one assignment from beginning to end. Find a set, save it, receive a room change and reach the right door.",
+      "Include a slow phone, assistive technology and a weak network. Observe where people ask another human for help. Record the screen state and task without collecting unnecessary personal data.",
+      "Rank failures by the consequence of getting stuck. A missed performance deserves attention before a slightly awkward profile animation."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Visual art direction",
+    "slug": "how-to-art-direct-a-one-bar-pause",
+    "title": "How to art-direct a one-bar pause",
+    "paragraphs": [
+      "A drop usually invites more motion. Try designing the frame immediately before it instead. In the Down In Bossa release kit, the break around 0:45 supplies a clear place to interrupt movement.",
+      "Sketch three frames on paper. Establish a repeating action, arrest it at an unstable angle and release it into a wider composition. A suspended step creates a question the next beat can answer.",
+      "Shuffle the drawings. If another person can restore their order without music, the visual sequence already carries a rhythm."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/press/down-in-bossa/README.md"
+  },
+  {
+    "topic": "Visual art direction",
+    "slug": "one-portrait-for-a-poster-and-a-square-cover",
+    "title": "One portrait for a poster and a square cover",
+    "paragraphs": [
+      "A face framed beautifully in a vertical photograph may lose its strongest feature when cropped to a square. Place both crop outlines on the tethered preview during the shoot.",
+      "Mark the eye line and reserve a clear patch for type. Shoot an extra frame with more space on each side before changing the lights. Moving the camera can preserve details a later crop cannot recover.",
+      "Review both versions at thumbnail size. Compare the expression first and the typography second."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Visual art direction",
+    "slug": "choosing-a-typeface-for-a-multilingual-lineup",
+    "title": "Choosing a typeface for a multilingual lineup",
+    "paragraphs": [
+      "A display face can look exceptional in ACND and fail on the next artist’s name. Build a test sheet using the actual lineup, including punctuation, accents and Bangla names where applicable.",
+      "Check Observateur d’étoiles for its apostrophe and accented letters. Ask a fluent reader to review Bangla shaping, spacing and line breaks. Pair scripts by perceived weight and scale.",
+      "Export with the production renderer. A fallback font on the venue machine can change line lengths even when the design file looks perfect."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Visual art direction",
+    "slug": "what-an-ascii-portrait-needs-from-a-photograph",
+    "title": "What an ASCII portrait needs from a photograph",
+    "paragraphs": [
+      "Converting a face into characters compresses a wide tonal range into a handful of marks. Fine skin texture disappears early. The outline of a cheek and the darkness around an eye can survive.",
+      "Reduce the photograph to a small grayscale image before choosing glyphs. Compare a bright background with a darker one and inspect the separation between hair and wall.",
+      "Print the result at its intended size. If the portrait reads only from across the room, adjust the grid to match the actual viewing distance."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Visual art direction",
+    "slug": "color-decisions-for-an-led-backdrop",
+    "title": "Color decisions for an LED backdrop",
+    "paragraphs": [
+      "An electric blue that holds detail on a studio monitor may become a flat patch in a phone recording of the stage. The wall, camera and room lighting each affect the result.",
+      "Prepare a short test loop with gradients, faces, dark textures and the actual title card. Review it with the LED technician from several audience positions and through the event cameras.",
+      "Save the approved playback version separately from the social export. The correction that helps the wall can make a handheld screen look dull."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Visual art direction",
+    "slug": "how-to-sequence-a-five-image-release-carousel",
+    "title": "How to sequence a five-image release carousel",
+    "paragraphs": [
+      "Five variations of the same cover give the reader little reason to swipe. Assign a distinct editorial job to each image before opening the layout file.",
+      "Lead with the artwork. Introduce the collaborators, show one detail from the process, point out a moment worth hearing and end with a clear listening route. Keep credits accurate when individual slides are shared alone.",
+      "Place the five thumbnails side by side. A repeated composition is useful when the text changes the story. Otherwise, remove the duplicate."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Visual art direction",
+    "slug": "a-logo-test-for-fast-moving-reels",
+    "title": "A logo test for fast-moving reels",
+    "paragraphs": [
+      "A logo can be visible on every frame and still go unread. Busy footage changes contrast beneath the mark, while platform controls cover the edge of the composition.",
+      "Sample the brightest, darkest and most detailed frames. Test a light mark, a dark mark and a small solid backing. Review with the destination interface visible on a phone.",
+      "Export a clean master before branding. The Down In Bossa kit includes clean and marked variants, a useful distinction when partners have different credit requirements."
+    ],
+    "reference": "https://ahmedmasum2000000.github.io/ACND/down-in-bossa/"
+  },
+  {
+    "topic": "Visual art direction",
+    "slug": "how-to-brief-a-designer-with-a-sound-reference",
+    "title": "How to brief a designer with a sound reference",
+    "paragraphs": [
+      "“Make it feel energetic” leaves the designer guessing which part of the music matters. Send a short time-coded passage and describe the change you hear.",
+      "For a track that loses its low end for a bar, ask the designer to remove visual weight at the same point. A heavy shape might become a thin outline while the beat is suspended.",
+      "Request two stills before commissioning motion. Seeing the before and after together lets both collaborators agree on the idea while revisions are inexpensive."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Audio engineering",
+    "slug": "why-the-bass-disappears-in-mono",
+    "title": "Why the bass disappears in mono",
+    "paragraphs": [
+      "A wide bass patch can sound huge on headphones and thin through a single speaker. Sum the mix to mono at a matched listening level and isolate the low layers.",
+      "Mute one side of the widening effect. If the fundamental comes back, inspect polarity, delays and stereo modulation before reaching for an equalizer. A centred dry layer can carry the pitch while upper harmonics provide width.",
+      "Repeat the test across several notes. A fix that works on the root can still leave a hole higher in the phrase."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Audio engineering",
+    "slug": "how-to-tell-louder-from-clearer",
+    "title": "How to tell louder from clearer",
+    "paragraphs": [
+      "A compressor preset adds two decibels of output and suddenly the vocal feels more expensive. Compensate for the level change before deciding whether the processing helped.",
+      "Loop a phrase containing quiet syllables and a strong consonant. Match perceived loudness across bypass and processed versions, then switch without watching the plugin. Listen for intelligibility and the shape of breaths.",
+      "Check the full arrangement at a comfortable level. A vocal that sounds beautifully even in isolation can lose the accents that carry the lyric."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Audio engineering",
+    "slug": "what-a-256-point-audio-analyser-can-show",
+    "title": "What a 256-point audio analyser can show",
+    "paragraphs": [
+      "The ACND audio engine sets its analyser FFT size to 256. At a sample rate of 48,000 Hz, neighbouring frequency bins sit 187.5 Hz apart. That is a broad brush for bass.",
+      "A reactive graphic can use broad energy changes effectively. Separating a 50 Hz kick from a 60 Hz bass needs much finer resolution and careful treatment of the analysis window.",
+      "Try 4,096 points at the same rate. The spacing falls to about 11.7 Hz, while the window grows to about 85 milliseconds. Watch how the animation responds."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/src/engine/audio.ts"
+  },
+  {
+    "topic": "Audio engineering",
+    "slug": "finding-the-click-in-a-drum-loop",
+    "title": "Finding the click in a drum loop",
+    "paragraphs": [
+      "A loop clicks once every four bars. Zoom into the boundary and compare the last sample with the first. A sudden jump can introduce an audible transient unrelated to the playing.",
+      "Try moving the cut near a matching zero crossing or apply a very short crossfade. Inspect both stereo channels and protect the first kick from being softened.",
+      "Repeat the loop under headphones at a safe level, then export and reimport the actual delivery file. Some playback chains add gaps that the session never revealed."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Audio engineering",
+    "slug": "how-much-latency-does-a-buffer-add",
+    "title": "How much latency does a buffer add?",
+    "paragraphs": [
+      "A 256-sample buffer at 48 kHz spans about 5.33 milliseconds. A performer monitoring through software encounters additional delays on the way in and out, plus converters and processing.",
+      "Use a safe line-level loopback measurement with appropriate interface routing to measure the actual round trip. Disable look-ahead processors on the monitoring path and compare the result.",
+      "If reducing the buffer creates crackles, try direct monitoring where supported. Check for a second delayed software return that could make the performer hear a doubled voice."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Audio engineering",
+    "slug": "when-a-reverb-tail-hides-the-next-word",
+    "title": "When a reverb tail hides the next word",
+    "paragraphs": [
+      "A long hall can make the final vowel sound beautiful while covering the next consonant. Solo the reverb return briefly and mark where the previous phrase overlaps the new one.",
+      "Try automating the send on selected endings. A small amount of pre-delay can separate the direct voice from early reflections, while ducking the return during phrases makes room for articulation.",
+      "Compare versions in the busiest section. Keep the tail that carries emotion across the gap without making the next line harder to understand."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Audio engineering",
+    "slug": "checking-a-master-after-lossy-encoding",
+    "title": "Checking a master after lossy encoding",
+    "paragraphs": [
+      "A clean master can produce different peaks after an audio codec reconstructs the waveform. A sample peak reading on the original file cannot tell the whole story.",
+      "Encode a listening copy in the intended delivery format, decode it and measure true peak with a suitable meter. Compare cymbals, dense vocals and the loudest transition at matched loudness.",
+      "If the preview distorts, revisit limiting and output margin, then repeat. Keep the lossless master as the source for every new export to avoid cumulative encoding damage."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Audio engineering",
+    "slug": "a-soundcheck-that-starts-with-the-quietest-cue",
+    "title": "A soundcheck that starts with the quietest cue",
+    "paragraphs": [
+      "A headline drop can pass soundcheck while a spoken introduction vanishes into ventilation noise. Include the quietest essential cue in the test playlist.",
+      "Ask the house engineer to check intelligibility from several audience positions at safe operating levels. Listen for background noise, reflections and coverage gaps. A microphone adjustment or arrangement change may help more than raising the whole show.",
+      "Record the cue name and agreed console scene. Recheck after doors open because the audience changes the room."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sound design and production",
+    "slug": "a-slowly-moving-drone-with-one-filter",
+    "title": "A slowly moving drone with one filter",
+    "paragraphs": [
+      "The ACND web audio source sets a low-pass filter around 420 Hz and modulates it with a 0.037 Hz oscillator. One sweep takes roughly 27 seconds, long enough to drift across several musical phrases.",
+      "Try a sustained chord and record two cycles. Compare a shallow movement with a wider one while keeping resonance and monitoring level controlled. Notice when the sweep starts to feel like a lead instrument.",
+      "Choose a section where the filter opens near a harmonic change and hear how the same notes acquire direction."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/src/engine/audio.ts"
+  },
+  {
+    "topic": "Sound design and production",
+    "slug": "how-detuning-gives-a-held-note-a-pulse",
+    "title": "How detuning gives a held note a pulse",
+    "paragraphs": [
+      "Two sine tones at 220 and 221 Hz produce a slow rise and fall in amplitude when played together. The difference of one hertz creates about one beat per second.",
+      "Start at low gain and raise the second voice gradually. Move it to 222 Hz and listen for the faster pulse. Return to the slower version beneath a sparse chord.",
+      "If you use a fixed detune in cents across a keyboard, the beating speeds up on higher notes. Check the top of the phrase before committing the patch."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sound design and production",
+    "slug": "make-a-snare-from-a-closing-drawer",
+    "title": "Make a snare from a closing drawer",
+    "paragraphs": [
+      "Record a drawer closing in a quiet room you control. Capture the initial knock, the slide and the short rattle separately so each can play a different musical role.",
+      "Trim the knock for the attack. Pitch a copy down for body and use the rattle as a short, filtered tail. Align the layers by ear against the kick and check the combined peak.",
+      "Mute the original knock. If the rhythm still reads clearly, try using the softer version as a ghost note between the main hits."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sound design and production",
+    "slug": "how-to-create-a-lift-by-removing-the-kick",
+    "title": "How to create a lift by removing the kick",
+    "paragraphs": [
+      "A transition can gain force when the low end leaves for a moment. In Down In Bossa, the release guide marks a one-bar kick and bass break around 0:45.",
+      "Build an eight-bar loop of your own. In one copy, add a riser before the repeat. In another, remove the low layers for the final bar and keep a small rhythmic clue.",
+      "Match the return levels and switch between versions. Listen for which transition makes the next downbeat easier to anticipate without explaining it too early."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/press/down-in-bossa/README.md"
+  },
+  {
+    "topic": "Sound design and production",
+    "slug": "turning-a-room-recording-into-percussion",
+    "title": "Turning a room recording into percussion",
+    "paragraphs": [
+      "A recording of an empty rehearsal room holds chair scrapes, footsteps and small reflections. Find three sounds with distinct attack shapes and assign them to neighbouring pads.",
+      "Trim leading silence carefully. Leave a little space before the scrape if it naturally leans into the beat. Turn down each sample before layering so overlapping tails have room.",
+      "Play a simple pattern and replace every second hit with a different recording of the same action. Small variations can keep a strict grid from sounding mechanical."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sound design and production",
+    "slug": "how-to-design-a-transition-that-survives-a-phone-speaker",
+    "title": "How to design a transition that survives a phone speaker",
+    "paragraphs": [
+      "A sub drop can disappear on a small speaker. Keep the bass for full-range playback and add a short midrange gesture that traces the same descent.",
+      "Try a filtered noise sweep or a pitched wooden hit. Move its endpoint until the listener can predict the first beat after the transition. Compare the result on a phone at moderate volume.",
+      "Mute the helper layer on the studio monitors. If the full mix suddenly feels calmer, shorten the layer or automate it only where the rhythm needs a cue."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Sound design and production",
+    "slug": "why-a-synth-fades-in-slowly-on-an-artist-website",
+    "title": "Why a synth fades in slowly on an artist website",
+    "paragraphs": [
+      "The ACND engine ramps its drone gain toward 0.16 over 2.4 seconds after activation. On disable, the bed falls toward near silence over 0.8 seconds.",
+      "Those unequal times offer an experiment in perceived control. A gradual entrance can feel inviting, while a long exit risks making the visitor wonder whether the button worked. Provide immediate visual feedback for both actions.",
+      "Test a second tap halfway through the fade. Listen for a jump and check that the final state agrees with the button label."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/src/engine/audio.ts"
+  },
+  {
+    "topic": "Sound design and production",
+    "slug": "delivering-stems-that-line-up-on-the-first-try",
+    "title": "Delivering stems that line up on the first try",
+    "paragraphs": [
+      "A collaborator imports a bass stem and hears it arrive two bars early. The export began at the first note, while the drums began at the session start.",
+      "Export every stem from a shared origin through an agreed tail point. Document tempo changes, sample rate and which effects returns are included. Provide a reference mix and a note about mix-bus processing.",
+      "Import the files into a blank session with automatic warping disabled. Compare the opening, busiest passage and final decay before uploading the package."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Composition",
+    "slug": "how-to-score-a-15-second-film-at-120-bpm",
+    "title": "How to score a 15-second film at 120 BPM",
+    "paragraphs": [
+      "At 120 beats per minute, a quarter note lasts half a second. Fifteen seconds gives you 30 beats, or seven and a half bars in 4/4.",
+      "Try a two-beat pickup followed by seven full bars. Alternatively, reserve the last two beats for a logo after seven bars of action. The same duration gives each cut a different emphasis.",
+      "Play the film once with a click and mark the exact product reveal. Let the strongest visual event decide which version earns the downbeat."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Composition",
+    "slug": "writing-a-melody-from-three-notes",
+    "title": "Writing a melody from three notes",
+    "paragraphs": [
+      "Choose D, F and A. Play them as equal quarter notes followed by a rest. Now keep the pitches but delay the F and hold the A across the next bar.",
+      "The second version changes expectation without adding harmonic information. Record both over a steady bass and sing them back after a short break. Notice which rhythm survives from memory.",
+      "Use the simpler phrase as a question and the delayed one as a reply. Save a fourth pitch for the moment the scene changes direction."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Composition",
+    "slug": "what-a-pedal-tone-does-under-changing-chords",
+    "title": "What a pedal tone does under changing chords",
+    "paragraphs": [
+      "Hold a low D while the upper voices move from D minor to B-flat major and then C major. The bass remains familiar while the harmony above it changes its relationship to the same note.",
+      "Listen to the C chord over D. Leave it hanging for two bars and then return to D minor. Compare that tension with a version where the bass follows each root.",
+      "Use the pedal version under a scene that needs continuity and the moving bass where a clear change of place matters."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Composition",
+    "slug": "a-chord-change-hidden-in-one-moving-voice",
+    "title": "A chord change hidden in one moving voice",
+    "paragraphs": [
+      "Play C, E and G. Hold C and E while raising G to A. The new notes can suggest A minor in first inversion, even though two-thirds of the original chord stayed still.",
+      "Repeat the move on a sustained pad, then give the upper line to a plucked instrument. Listen for whether the ear follows the harmony or the small melodic step.",
+      "Try scoring a quiet reveal with both versions. A single moving voice can change the emotional reading without announcing a new section."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Composition",
+    "slug": "how-to-write-a-loop-with-an-escape-route",
+    "title": "How to write a loop with an escape route",
+    "paragraphs": [
+      "A game or installation may hold a scene for ten seconds or ten minutes. A melody that always announces a final cadence can become tiring when the scene refuses to end.",
+      "Write a neutral four-bar loop and a separate ending that can enter at a recurring beat. Match the harmony and leave space for the outgoing tail. Test transitions from every permitted exit point.",
+      "Trigger the ending unexpectedly during rehearsal. If it sounds like an interruption, simplify the last active voice before the exit."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Composition",
+    "slug": "scoring-dialogue-without-fighting-the-actor",
+    "title": "Scoring dialogue without fighting the actor",
+    "paragraphs": [
+      "Start with the spoken scene and mark where a listener needs to catch a name, a joke or a whispered decision. These are expensive places to introduce a new melody.",
+      "Try sustaining harmony during the line and placing a short motif in the actor’s breath afterward. Compare with a busier cue at the same perceived volume. Listen through ordinary television speakers.",
+      "Ask someone unfamiliar with the script to repeat the key line. If they miss it, revisit the notes and timing before reaching for more compression."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Composition",
+    "slug": "how-to-turn-a-five-beat-idea-into-a-four-bar-phrase",
+    "title": "How to turn a five-beat idea into a four-bar phrase",
+    "paragraphs": [
+      "Repeat a five-quarter-note pattern against a 4/4 pulse. Its starting accent shifts through the bar because each repetition begins one beat later relative to the metre.",
+      "Three repetitions fill 15 beats. Leave the sixteenth beat silent and restart on the next downbeat. The listener hears a moving accent inside a predictable four-bar frame.",
+      "Play the pattern first with a steady kick and then without it. Keep the version that makes the return feel intentional for the scene or dance floor."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "Composition",
+    "slug": "a-composer-s-checklist-for-alternate-endings",
+    "title": "A composer’s checklist for alternate endings",
+    "paragraphs": [
+      "A director may need a firm finish for a title card and an open tail for a voice-over. Write both while the instruments and session routing are still available.",
+      "Print one version resolving on the final hit and another leaving an airy sustained chord. Keep the shared picture cues at identical timecodes. Label the point where each version diverges.",
+      "Place both files against the final picture export. A beautiful ending that extends beyond the delivery window needs a shorter decay or an earlier resolution."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "DJ practice",
+    "slug": "when-a-32-bar-intro-is-shorter-than-you-think",
+    "title": "When a 32-bar intro is shorter than you think",
+    "paragraphs": [
+      "At 128 BPM in 4/4, 32 bars contain 128 beats and last exactly one minute. Start mixing halfway through and only 30 seconds remain before the next section.",
+      "Set cues at the first clean beat and the point where the incoming vocal begins. Count backward from that vocal to find the latest comfortable entry for the outgoing track.",
+      "Rehearse with the tempo adjusted. The bar count stays the same while the available seconds change, which matters when a host needs time to speak."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "DJ practice",
+    "slug": "how-to-prepare-a-track-with-a-drifting-beat-grid",
+    "title": "How to prepare a track with a drifting beat grid",
+    "paragraphs": [
+      "An older recording locks for eight bars and then the snares gradually separate. Check the first downbeat, a middle phrase and the ending against a metronome before trusting sync.",
+      "If the tempo moves naturally, mark reliable sections and use flexible grids where supported. Practice a shorter manual transition through the stable passage and avoid forcing every expressive hit onto a rigid grid.",
+      "Load the exported library on the intended player. Grid features can behave differently between preparation software and venue hardware."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "DJ practice",
+    "slug": "mixing-two-records-with-strong-vocals",
+    "title": "Mixing two records with strong vocals",
+    "paragraphs": [
+      "Two excellent hooks can become an argument when they share the same sixteen bars. Mark the first and last intelligible phrases in both tracks before reaching for an EQ.",
+      "Bring the incoming percussion under the outgoing vocal, then give the new singer a clear entrance. If there is no instrumental space, try a shorter cut after the last complete lyric.",
+      "Record a rehearsal and write down the words you can understand. A transition that looks smooth on waveforms can still erase the most memorable line."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "DJ practice",
+    "slug": "how-to-use-a-break-as-a-dj-cue",
+    "title": "How to use a break as a DJ cue",
+    "paragraphs": [
+      "The Down In Bossa guide points to a low-end break near 0:45. When preparing a set, mark the actual break and return in the version you will play. A different edit can shift the clock.",
+      "Try leaving the gap alone on the first pass. On the second, add a short percussion answer from the outgoing record and remove it before the kick comes back.",
+      "Compare the recordings in context. A pause can give a room a shared moment of anticipation that another layer would cover."
+    ],
+    "reference": "https://github.com/AhmedMasum2000000/ACND/blob/main/press/down-in-bossa/README.md"
+  },
+  {
+    "topic": "DJ practice",
+    "slug": "a-usb-backup-that-deserves-the-name",
+    "title": "A USB backup that deserves the name",
+    "paragraphs": [
+      "Two drives copied from the same incomplete playlist can fail in exactly the same way. Export to separate tested media using formats supported by the destination players.",
+      "Open the library from each drive on compatible hardware. Check a newly added file, a long track, a cue-heavy transition and an emergency closer. Verify that the files play without the preparation laptop connected.",
+      "Keep the drives in separate places during travel. Update a simple export log after each revision so the older copy is easy to identify."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "DJ practice",
+    "slug": "reading-the-room-without-chasing-every-request",
+    "title": "Reading the room without chasing every request",
+    "paragraphs": [
+      "One enthusiastic guest asks for a faster record while the middle of the floor is settling into a groove. Treat the request as one observation among several.",
+      "Watch the front, edges and routes back from the bar over a few phrases. Try a change in percussion density before making a large tempo jump. Notice whether movement spreads or contracts.",
+      "Write a short note after the set about what you tried and what followed. A single reaction rarely proves which musical decision caused it."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "DJ practice",
+    "slug": "how-to-hand-over-a-dj-booth-gracefully",
+    "title": "How to hand over a DJ booth gracefully",
+    "paragraphs": [
+      "A good changeover starts while the outgoing DJ still has time to help. Agree on the final track, remaining duration, active channels and which connections are free with the booth technician.",
+      "Load the first record and confirm it in headphones without disturbing the live source. Check cue routing and gain. Keep the previous media connected until everyone confirms that playback has moved safely.",
+      "Leave the next performer a clear working surface and pass along any faulty control or monitoring issue in plain language."
+    ],
+    "reference": ""
+  },
+  {
+    "topic": "DJ practice",
+    "slug": "reviewing-a-recorded-set-in-three-passes",
+    "title": "Reviewing a recorded set in three passes",
+    "paragraphs": [
+      "Listen to a permitted rehearsal recording once without touching the timeline. Mark only the moments when attention wanders or the energy changes unexpectedly.",
+      "On the second pass, inspect those transitions for phrasing, competing vocals and changes in perceived level. On the third, listen from several minutes before each marker to hear whether the problem began with track selection.",
+      "Rehearse one alternate sequence and compare it with the original. Keep private recordings private unless the necessary recording and distribution rights are in place."
+    ],
+    "reference": ""
+  }
+]
