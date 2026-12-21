@@ -112,6 +112,11 @@ export const artist = {
   name: 'ACND',
   legalName: 'A H Al Masum',
   displayName: 'Ahmed Al Masum',
+  profiles: {
+    spotify: 'https://open.spotify.com/artist/5Ts3wXXRcpcnMXZmMwqgwY',
+    apple: 'https://music.apple.com/us/artist/acnd/6794471908',
+    github: 'https://github.com/AhmedMasum2000000',
+  },
   shortName: 'Ahmed Masum',
   role: 'Producer · DJ · Composer',
   origin: 'Dhaka, Bangladesh',
@@ -127,7 +132,7 @@ export const artist = {
   bio: [
     'Ahmed Al Masum, also known as Ahmed Masum, is a producer, DJ and composer from Dhaka, Bangladesh. He releases electronic music as ACND.',
     'Nothing here is going to tell you what the next record sounds like. That is the point. What holds the work together is not a category but a feeling — built to be felt in the chest before it is understood in the head.',
-    'It starts the same way every time: a room, a late hour, and a sound that will not leave. Everything released so far is linked below.',
+    'It starts the same way every time: a room, a late hour, and a sound that will not leave. Listen to selected releases below.',
   ],
   /**
    * Booking / business enquiries, shown in Act 06.
@@ -172,22 +177,22 @@ export const socials: SocialLink[] = [
   {
     platform: 'spotify',
     handle: 'ACND',
-    url: 'https://open.spotify.com/track/2KKx8ekirGh7xB4cm4EQ0S',
-    note: 'Observateur d’étoiles',
+    url: 'https://open.spotify.com/track/0Pewf52jmUMMrtT6xteOuM',
+    note: 'SLOWLY SLOWLY · Ash Army, ACND & Hridnic',
     group: 'new',
   },
   {
     platform: 'spotify',
     handle: 'ACND',
-    url: 'https://open.spotify.com/track/1728ckXv0wfIEBhUsGP7TN',
-    note: 'Listen to Her...',
+    url: artist.profiles.spotify,
+    note: 'All ACND releases',
     group: 'listen',
   },
   {
     platform: 'apple',
     handle: 'ACND',
-    url: 'https://music.apple.com/us/song/her/6794554132',
-    note: 'Listen to Her...',
+    url: artist.profiles.apple,
+    note: 'ACND on Apple Music',
     group: 'listen',
   },
   {
@@ -267,7 +272,6 @@ export const releases: Release[] = [
     links: {
       spotify: 'https://open.spotify.com/track/1728ckXv0wfIEBhUsGP7TN',
       youtube: 'https://music.youtube.com/watch?v=s_b17eFeZgM',
-      apple: 'https://music.apple.com/us/song/her/6794554132',
     },
   },
 ];
@@ -356,3 +360,4 @@ export const platformLabel: Record<Platform, string> = {
   email: 'Email',
   presave: 'Pre-Save Now',
 };
+

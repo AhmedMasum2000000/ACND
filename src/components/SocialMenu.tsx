@@ -76,7 +76,7 @@ export const SocialMenu = () => {
       <div className={`smenu__panel ${open ? 'is-open' : ''}`} id={menuId} hidden={!open}>
         <ul>
           {socials.map((s) => (
-            <li key={s.platform}>
+            <li key={s.url}>
               <a
                 href={s.url}
                 target={s.platform === 'email' ? undefined : '_blank'}

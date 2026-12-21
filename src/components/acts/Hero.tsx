@@ -1,4 +1,5 @@
 import { actIndex, artist, linksInGroup, releasesInOrder } from '../../data/acnd';
+import { asset } from '../../lib/asset';
 import { GlitchText } from '../GlitchText';
 import { LinkHub } from '../LinkHub';
 import { PixelMark } from '../PixelMark';
@@ -35,7 +36,7 @@ export const Hero = () => {
             <PixelMark delay={0.1} />
           </h1>
 
-          <p className="hero__legal mono">{artist.legalName}</p>
+          <p className="hero__legal mono"><a style={{color: 'inherit'}} href={asset('/ahmed-al-masum/')}>{artist.displayName}</a></p>
 
           <div className="hero__lines" aria-hidden="true">
             {artist.heroLines.map((line, i) => (

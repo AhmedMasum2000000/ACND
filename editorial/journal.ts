@@ -1,4 +1,5 @@
 import { artist } from '../src/data/acnd';
+import { profilePage } from './profile';
 import articles from './articles.json';
 
 const site = (process.env.SITE_URL || artist.siteUrl).replace(/\/$/, '');
@@ -38,7 +39,7 @@ function page(path: string, title: string, description: string, body: string, it
   const meta = { '@context': 'https://schema.org', '@type': item ? 'Article' : 'CollectionPage',
     url, name: title, ...(item ? { headline: title } : {}), description, inLanguage: 'en',
     author: { '@type': 'Person', '@id': site + '/#artist', name: artist.displayName,
-      alternateName: [artist.shortName, artist.name], url: site + '/#artist' } };
+      alternateName: [artist.shortName, artist.name], url: site + '/ahmed-al-masum/' } };
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} | Ahmed Al Masum · ACND</title>
@@ -54,12 +55,13 @@ function page(path: string, title: string, description: string, body: string, it
 <style>${css}</style></head><body>
 <header><a href="${site}/">ACND / DHAKA</a><a href="${site}/journal/">JOURNAL</a></header>
 <main>${body}</main>
-<footer><a href="${site}/#artist">Ahmed Al Masum · ACND</a><span>Written with AI assistance. Numerical scenarios are illustrative.</span></footer>
+<footer><a href="${site}/ahmed-al-masum/">Ahmed Al Masum · ACND</a><span>Written with AI assistance. Numerical scenarios are illustrative.</span></footer>
 </body></html>`;
 }
 
 export function journalPages() {
   const pages = new Map<string,string>();
+  pages.set('ahmed-al-masum/', profilePage());
   const intro = 'Short articles by Ahmed Al Masum (ACND) on music production, creative coding, data, marketing and live events.';
   const sections = topics.map(topic => `<section id="${id(topic)}"><h2>${escape(topic)}</h2>
     <div class="index">${articles.map((a,i) => a.topic === topic ?
@@ -97,7 +99,7 @@ export function journalPages() {
     pages.set(path, page(path,a.title,a.paragraphs[0],`<article>
       <small>${label(i)} / <a href="../#${id(a.topic)}">${escape(a.topic)}</a></small>
       <h1>${escape(a.title)}</h1>
-      <p>By <a rel="author" href="../../#artist">Ahmed Al Masum (ACND)</a></p>
+      <p>By <a rel="author" href="../../ahmed-al-masum/">Ahmed Al Masum (ACND)</a></p>
       ${a.paragraphs.map(p => `<p>${escape(p)}</p>`).join('\n')}
       ${a.reference ? `<p><a href="${escape(a.reference)}">Explore the ACND project reference ↗</a></p>` : ''}
       ${i<2 ? '<p><a href="../../door-demo.sql" download>Download the SQLite ticket scan example</a></p>' : ''}

@@ -55,7 +55,7 @@ export const Transmission = () => {
           <hr className="rule" />
           <div className="foot__row">
             <p className="mono foot__sig">
-              {artist.name} — {artist.legalName}. {artist.origin}.
+              {artist.name} — {artist.displayName}. {artist.origin}.
             </p>
             <p className="mono foot__sig">
               © {new Date().getFullYear()} {artist.legalName}. All rights reserved.

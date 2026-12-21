@@ -41,7 +41,7 @@ export const buildStructuredData = (): unknown => {
     alternateName: [artist.name, artist.shortName, artist.legalName],
     jobTitle: ['Producer', 'DJ', 'Composer'],
     description: artist.tagline,
-    url: SITE,
+    url: abs('/ahmed-al-masum/'),
     image: abs(artist.portrait.src),
     address: {
       '@type': 'PostalAddress',
@@ -49,7 +49,7 @@ export const buildStructuredData = (): unknown => {
       addressCountry: 'BD',
     },
     ...(artist.bookingEmail ? { email: `mailto:${artist.bookingEmail}` } : {}),
-    sameAs: ['https://github.com/AhmedMasum2000000'],
+    sameAs: Object.values(artist.profiles),
   };
 
   const albums = releases.map((r) => ({
@@ -146,11 +146,12 @@ export const buildFallback = (): string => {
     .join('\n        ');
 
   const socialItems = socials
-    .map((s) => `<li><a href="${esc(s.url)}" rel="me noopener">${esc(s.handle)}</a></li>`)
+    .map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.handle)}</a></li>`)
     .join('\n        ');
 
   return `<div id="fallback">
       <h1>${esc(artist.name)}</h1>
+      <p><a href="${esc(SITE)}/ahmed-al-masum/">Ahmed Al Masum · Artist profile</a></p>
       <p><a href="${esc(SITE)}/journal/">Read the ACND Journal</a></p>
       <p><a href="${esc(SITE)}/field-notes/">Down In Bossa production notes</a></p>
       <p><strong>${esc(artist.displayName)}</strong> — ${esc(artist.role)}, ${esc(artist.origin)}</p>
