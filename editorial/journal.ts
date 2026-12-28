@@ -62,6 +62,8 @@ function page(path: string, title: string, description: string, body: string, it
 export function journalPages() {
   const pages = new Map<string,string>();
   pages.set('ahmed-al-masum/', profilePage());
+  const featured = articles.find(a => a.slug === 'why-ticket-scans-overcount-attendance');
+  if (!featured) throw Error('Missing featured journal article');
   const intro = 'Short articles by Ahmed Al Masum (ACND) on music production, creative coding, data, marketing and live events.';
   const sections = topics.map(topic => `<section id="${id(topic)}"><h2>${escape(topic)}</h2>
     <div class="index">${articles.map((a,i) => a.topic === topic ?
@@ -69,7 +71,7 @@ export function journalPages() {
   pages.set('journal/', page('journal/', 'ACND Journal', intro, `
     <small>${articles.length} ARTICLES / ${topics.length} SUBJECTS</small>
     <h1>ACND Journal</h1><p>${intro}</p>
-    <p>Featured · <a href="../field-notes/">Where to freeze a Down In Bossa reel</a></p>
+    <p>Featured · <a href="./${featured.slug}/">${escape(featured.title)}</a></p>
     <div id="filters" hidden><input type="search" aria-label="Search titles" placeholder="Find an article by title">
     <select aria-label="Filter by topic"><option value="">All subjects</option>${topics.map(t => `<option value="${id(t)}">${escape(t)}</option>`).join('')}</select>
     <small role="status"></small></div>
@@ -96,6 +98,13 @@ export function journalPages() {
     if (!/^[a-z0-9-]+$/.test(a.slug) || pages.has(path)) throw Error('Invalid journal path ' + path);
     const siblings = articles.filter(b => b.topic === a.topic);
     const next = siblings[(siblings.indexOf(a)+1)%siblings.length];
+    const sectionsHtml = a.sections?.map(part => `<h2>${escape(part.heading)}</h2>
+      <p>${escape(part.text)}</p>
+      ${part.code ? `<pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#202528;padding:1em;font-size:.82em"><code>${escape(part.code)}</code></pre>` : ''}
+      ${part.after ? `<p>${escape(part.after)}</p>` : ''}`) ?? [];
+    const sources = a.sources?.map(source =>
+      `<p><a href="${escape(source.url)}">${escape(source.label)} ↗</a></p>`) ?? [];
+    const details = [...sectionsHtml, ...sources].join('\n');
     pages.set(path, page(path,a.title,a.paragraphs[0],`<article>
       <small>${label(i)} / <a href="../#${id(a.topic)}">${escape(a.topic)}</a></small>
       <h1>${escape(a.title)}</h1>
@@ -103,7 +112,7 @@ export function journalPages() {
       ${a.paragraphs.map(p => `<p>${escape(p)}</p>`).join('\n')}
       ${a.reference ? `<p><a href="${escape(a.reference)}">Explore the ACND project reference ↗</a></p>` : ''}
       ${i<2 ? '<p><a href="../../door-demo.sql" download>Download the SQLite ticket scan example</a></p>' : ''}
-      <nav><a href="../">All articles</a><a href="../${next.slug}/">Next · ${escape(next.title)} →</a></nav>
+      ${details}<nav><a href="../">All articles</a><a href="../${next.slug}/">Next · ${escape(next.title)} →</a></nav>
     </article>`,true));
   });
   return pages;

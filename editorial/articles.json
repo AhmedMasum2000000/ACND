@@ -4,11 +4,45 @@
     "slug": "why-ticket-scans-overcount-attendance",
     "title": "Why ticket scans overcount attendance",
     "paragraphs": [
-      "A guest scans a ticket twice because the first green light goes unnoticed. The scanner records two successful reads. How many people walked in?",
-      "Keep both records in a scan log. For first admissions, count distinct ticket IDs with an accepted entry for that show. Count rejected attempts separately so the door lead can see where the line slows down.",
-      "Test the rule with a group pass. A pass admitting four people breaks a one-ticket, one-person assumption. Store the admitted quantity or issue a separate credential per guest."
+      "Four scans, three green lights, two tickets. Which number belongs in the attendance report? Try the ACND Journal’s simulated door log in SQLite.",
+      "For a single-entry show with one ticket per person, count each accepted ticket once per show. Keep the other scans in the log. They tell the door team how much work the scanners handled and which tickets need a closer look.",
+      "To follow along, download door-demo.sql below. Start sqlite3 in the download folder and type .read door-demo.sql at the SQLite prompt. Run the three examples in order in that same session. The temporary tables disappear when you close it."
     ],
-    "reference": ""
+    "reference": "",
+    "sections": [
+      {
+        "heading": "Read the first night’s log",
+        "text": "On night1, ticket 00421 gets two green lights two minutes apart. Ticket 00422 is rejected. Ticket 00423 gets one green light. Reporting all three green lights as admissions would put the total 50% above the two distinct accepted tickets.",
+        "code": "SELECT show_id, ticket, COUNT(*) AS reads\nFROM scans\nWHERE accepted = 1\nGROUP BY show_id, ticket\nHAVING COUNT(*) > 1;",
+        "after": "The query returns one row, night1 · 00421 · 2. That row flags a repeat for review. The log alone cannot tell you whether a second person walked through."
+      },
+      {
+        "heading": "Count within each show",
+        "text": "Ticket 00421 also appears on night2. A single COUNT(DISTINCT ticket) across all accepted scans gives two, losing the second night’s admission. Grouping by show gives two on night1 and one on night2, for three ticket admissions across the two shows.",
+        "code": "SELECT show_id,\n       COUNT(*) AS scans,\n       SUM(accepted) AS green_lights,\n       COUNT(DISTINCT CASE\n         WHEN accepted = 1 THEN ticket\n       END) AS admitted_tickets\nFROM scans\nGROUP BY show_id\nORDER BY show_id;",
+        "after": "The demo stores a green light as 1 and a rejection as 0. SUM adds the green lights. CASE returns NULL for a rejection, which COUNT ignores. DISTINCT removes the extra 00421 within night1. Keeping the rejection in the input lets the scans column include all four scans."
+      },
+      {
+        "heading": "Replay one scan, then change its ID",
+        "text": "The download already includes a retry of event a. Run this block again and check the report. Then replace just the first value, a, with f and run the block once more. This simulates a scanner assigning a fresh ID to the same read.",
+        "code": "INSERT INTO scans VALUES (\n  'a', 'night1', '00421', 1,\n  '2026-01-02T17:59:00Z'\n) ON CONFLICT(event_id) DO NOTHING;\n\nSELECT * FROM gate_report\nWHERE show_id = 'night1';",
+        "after": "With a, the primary key catches the retry. The report stays at four scans, three accepted reads, two distinct accepted tickets and one rejection. With f, it changes to five scans, four accepted reads, two distinct accepted tickets and one rejection. Reuse the original event ID on retries so the scanner workload stays accurate too."
+      },
+      {
+        "heading": "When a ticket is the wrong unit",
+        "text": "A single pass can admit a family of four. If the venue needs headcount, record how many people actually enter on that pass or issue one credential per person. For live occupancy, track exits and re-entry as well. A count of first admissions cannot tell you how many people are still inside."
+      }
+    ],
+    "sources": [
+      {
+        "label": "SQLite aggregate functions and DISTINCT",
+        "url": "https://www.sqlite.org/lang_aggfunc.html"
+      },
+      {
+        "label": "SQLite UPSERT and DO NOTHING",
+        "url": "https://www.sqlite.org/lang_upsert.html"
+      }
+    ]
   },
   {
     "topic": "Data engineering",
