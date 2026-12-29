@@ -87,6 +87,8 @@ export interface Release {
   coverAlt?: string;
   /** Streaming links. Omit any platform you're not on. */
   links: Partial<Record<Platform, string>>;
+  /** Public recording artist credits, in release order, where collaborative. */
+  credits?: string[];
   /** Duration in seconds, if known. Feeds JSON-LD. */
   durationSec?: number;
 }
@@ -110,19 +112,22 @@ export interface Playlist {
 
 export const artist = {
   name: 'ACND',
-  legalName: 'A H Al Masum',
+  legalName: 'Ahmed Al Masum',
   displayName: 'Ahmed Al Masum',
   profiles: {
     spotify: 'https://open.spotify.com/artist/5Ts3wXXRcpcnMXZmMwqgwY',
     apple: 'https://music.apple.com/us/artist/acnd/6794471908',
     github: 'https://github.com/AhmedMasum2000000',
+    instagram: 'https://www.instagram.com/acnd_music/',
+    fiveFM: 'https://5fm.ro/dj/acnd/',
+    pressHub: 'https://ahmed-al-masum-acnd.almasum5495.chatgpt.site/',
   },
   shortName: 'Ahmed Masum',
   role: 'Producer · DJ · Composer',
   origin: 'Dhaka, Bangladesh',
   /** Used in the <title>, OG tags and JSON-LD description. Keep under ~155 chars. */
   tagline:
-    'Ahmed Al Masum records as ACND in Dhaka, Bangladesh. Hear Her..., Observateur d’étoiles and Down In Bossa with Ash Army.',
+    'ACND (Ahmed Al Masum) is a Bangladesh-based DJ, electronic music producer and QBIC Pulse radio co-host, releasing Afro House and melodic club music.',
   /** Short punch line for the hero. Two or three words per line reads best. */
   heroLines: ['EUPHORIA', 'ENGINEERED', 'FROM NOISE'],
   /**
@@ -130,9 +135,9 @@ export const artist = {
    * Two to four paragraphs is the sweet spot — beyond that people scroll past.
    */
   bio: [
-    'Ahmed Al Masum, also known as Ahmed Masum, is a producer, DJ and composer from Dhaka, Bangladesh. He releases electronic music as ACND.',
-    'Nothing here is going to tell you what the next record sounds like. That is the point. What holds the work together is not a category but a feeling — built to be felt in the chest before it is understood in the head.',
-    'It starts the same way every time: a room, a late hour, and a sound that will not leave. Listen to selected releases below.',
+    'ACND (Ahmed Al Masum) is an electronic music producer, DJ, composer and sound designer based in Dhaka, Bangladesh. His work moves between Afro House, melodic techno, progressive house and atmospheric electronic music.',
+    'His 2026 releases on profimusic, distributed by ADA Central Europe, include Down In Bossa with Ash Army, INNA INNA with Ash Army and অপূর্ব (Apurba), and SLOWLY SLOWLY with Ash Army and Hridnic.',
+    'ACND co-hosts QBIC Pulse with Apurba. Their first show, Frequency & Unity, is archived by Hong Kong Community Radio, and Five FM Romania lists both artists and QBIC Pulse in its programme. Explore the releases and radio credits below.',
   ],
   /**
    * Booking / business enquiries, shown in Act 06.
@@ -208,7 +213,7 @@ export const socials: SocialLink[] = [
     the hub on the first screen, in the closing directory, in the header
     dropdown, in the marquee and in the structured data — nothing else to edit.
   */
-  // { platform: 'instagram', handle: '@yourhandle', url: 'https://instagram.com/…', note: 'Follow', group: 'follow' },
+  { platform: 'instagram', handle: '@acnd_music', url: artist.profiles.instagram, note: 'Follow ACND', group: 'follow' },
   // { platform: 'soundcloud', handle: '@yourhandle', url: 'https://soundcloud.com/…', note: 'Follow', group: 'follow' },
   // { platform: 'tiktok', handle: '@yourhandle', url: 'https://tiktok.com/@…', note: 'Follow', group: 'follow' },
   // { platform: 'bandcamp', handle: 'acnd', url: 'https://acnd.bandcamp.com', note: 'Buy', group: 'listen' },
@@ -235,6 +240,42 @@ export const linksInGroup = (id: NonNullable<SocialLink['group']>): SocialLink[]
    ─────────────────────────────────────────────────────────────────────── */
 
 export const releases: Release[] = [
+  {
+    id: 'slowly-slowly',
+    title: 'SLOWLY SLOWLY',
+    year: 2026,
+    date: '2026-12-18',
+    type: 'Collab',
+    tags: ['Afro House'],
+    credits: ['Ash Army', 'ACND', 'Hridnic'],
+    blurb: 'Ash Army, ACND & Hridnic · profimusic · distributed by ADA Central Europe',
+    durationSec: 175,
+    links: { spotify: 'https://open.spotify.com/track/0Pewf52jmUMMrtT6xteOuM' },
+  },
+  {
+    id: 'inna-inna',
+    title: 'INNA INNA',
+    year: 2026,
+    date: '2026-12-04',
+    type: 'Collab',
+    tags: ['Afro House'],
+    credits: ['Ash Army', 'ACND', 'অপূর্ব'],
+    blurb: 'Ash Army, ACND & অপূর্ব (Apurba) · profimusic · distributed by ADA Central Europe',
+    durationSec: 153,
+    links: { spotify: 'https://open.spotify.com/track/1IlTzZaMMq7GUMRBQmp4M6' },
+  },
+  {
+    id: 'down-in-bossa',
+    title: 'Down In Bossa',
+    year: 2026,
+    date: '2026-10-30',
+    type: 'Collab',
+    tags: ['Afro House'],
+    credits: ['Ash Army', 'ACND'],
+    blurb: 'Ash Army & ACND · profimusic · distributed by ADA Central Europe',
+    durationSec: 146,
+    links: { spotify: 'https://open.spotify.com/track/4CWC5uq45Apjc0UUk3PLKn' },
+  },
   {
     id: 'observateur-detoiles',
     title: 'Observateur d’étoiles',
