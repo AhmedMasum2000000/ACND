@@ -29,7 +29,7 @@ const esc = (s: string): string =>
 
 const abs = (path: string): string => `${SITE}${path}`;
 
-export const pageTitle = `${artist.name} (${artist.displayName}) — ${artist.role}`;
+export const pageTitle = `${artist.name} (${artist.displayName}) | Electronic Music Producer & DJ`;
 
 /* ── JSON-LD ─────────────────────────────────────────────────────────── */
 
@@ -38,8 +38,9 @@ export const buildStructuredData = (): unknown => {
     '@type': 'Person',
     '@id': `${SITE}/#artist`,
     name: artist.displayName,
-    alternateName: [artist.name, artist.shortName, artist.legalName],
-    jobTitle: ['Producer', 'DJ', 'Composer'],
+    alternateName: [artist.name, artist.shortName, 'A H Al Masum'],
+    jobTitle: ['Electronic Music Producer', 'DJ', 'Composer', 'Sound Designer', 'Radio Host'],
+    knowsAbout: ['Afro House', 'Melodic Techno', 'Progressive House', 'Electronic Music', 'Sound Design', 'DJing'],
     description: artist.tagline,
     url: abs('/ahmed-al-masum/'),
     image: abs(artist.portrait.src),
@@ -56,7 +57,10 @@ export const buildStructuredData = (): unknown => {
     '@type': r.type === 'Album' || r.type === 'EP' ? 'MusicAlbum' : 'MusicRecording',
     '@id': `${SITE}/#${r.id}`,
     name: r.title,
-    byArtist: { '@id': `${SITE}/#artist` },
+    byArtist: r.credits
+      ? r.credits.map((name) => name === artist.name ? { '@id': `${SITE}/#artist` } : { '@type': 'Person', name })
+      : { '@id': `${SITE}/#artist` },
+    ...(r.tags?.length ? { genre: r.tags } : {}),
     // A record that is not out yet has no publication date. Guessing one and
     // being wrong is worse for rich results than leaving it off.
     ...(isUpcoming(r) ? {} : { datePublished: r.date ?? String(r.year) }),
@@ -91,7 +95,6 @@ export const buildHeadTags = (): string => {
     `<meta name="description" content="${desc}" />`,
     `<link rel="canonical" href="${SITE}/" />`,
     `<meta name="author" content="${esc(artist.displayName)}" />`,
-    `<meta name="keywords" content="ACND, ${esc(artist.displayName)}, Observateur d’étoiles, Observateur d'etoiles ACND, ACND Observateur, Her ACND, ACND Her, Bangladeshi producer, Dhaka producer, DJ, composer, listen, Spotify, Apple Music, YouTube Music" />`,
 
     `<meta property="og:type" content="profile" />`,
     `<meta property="og:site_name" content="${esc(artist.name)}" />`,
@@ -103,7 +106,7 @@ export const buildHeadTags = (): string => {
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${esc(artist.name)} — ${esc(artist.role)}" />`,
     `<meta property="og:locale" content="en_US" />`,
-    `<meta property="profile:first_name" content="A H" />`,
+    `<meta property="profile:first_name" content="Ahmed" />`,
     `<meta property="profile:last_name" content="Al Masum" />`,
 
     `<meta name="twitter:card" content="summary_large_image" />`,
@@ -157,6 +160,12 @@ export const buildFallback = (): string => {
       <p><strong>${esc(artist.displayName)}</strong> — ${esc(artist.role)}, ${esc(artist.origin)}</p>
       ${artist.bio.map((b) => `<p>${esc(b)}</p>`).join('\n      ')}
 
+      <h2>Radio and artist press kit</h2>
+      <ul>
+        <li><a href="https://hkcr.live/shows/frequency-unity-acnd-qbic-pulse-volume-01-06-11-2026">QBIC Pulse Volume 01 on Hong Kong Community Radio</a></li>
+        <li><a href="${esc(artist.profiles.fiveFM)}">ACND on Five FM Romania</a></li>
+        <li><a href="${esc(artist.profiles.pressHub)}">Ahmed Al Masum | ACND official press hub</a></li>
+      </ul>
       <h2>Releases</h2>
       <ul>
         ${releaseItems}
